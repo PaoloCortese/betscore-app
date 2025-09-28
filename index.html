@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BetScore">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1877F2">
+  <meta name="description" content="BetScore - Analisi Kelly per scommesse sportive">
+  
+  <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiQmV0U2NvcmUiLCJzaG9ydF9uYW1lIjoiQmV0U2NvcmUiLCJkZXNjcmlwdGlvbiI6IkFuYWxpc2kgS2VsbHkgcGVyIHNjb21tZXNzZSBzcG9ydGl2ZSIsInN0YXJ0X3VybCI6Ii4vIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJ0aGVtZV9jb2xvciI6IiMxODc3RjIiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI2ZhZmFmYSIsIm9yaWVudGF0aW9uIjoicG9ydHJhaXQifQ==">
+  
+  <title>BetScore</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; 
+      background: #fafafa; 
+      margin: 0; 
+      color: #1d1d1f;
+      font-size: 17px;
+      line-height: 1.47;
+      -webkit-overflow-scrolling: touch;
+    }
+    .wrapper { 
+      max-width: 1400px; 
+      margin: 60px auto; 
+      background: #fff; 
+      border-radius: 12px; 
+      padding: 48px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    h1 { 
+      font-size: 32px;
+      font-weight: 600;
+      color: #1877F2;
+      margin: 0 0 48px 0;
+      letter-spacing: -0.5px;
+    }
+    
+    /* Navigation - Fixed for iOS */
+    .navtab {
+      display: flex;
+      gap: 0;
+      margin-bottom: 48px;
+      background: #f5f5f7;
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .navtab button {
+      flex: 1;
+      font-size: 17px;
+      font-weight: 400;
+      padding: 12px 24px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: #86868b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+      min-height: 44px;
+      /* iOS Fix */
+      -webkit-appearance: none;
+      outline: none;
+    }
+    .navtab button.act {
+      background: #fff;
+      color: #1d1d1f;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .navtab button:active {
+      transform: scale(0.98);
+      background: #e8e8ed;
+    }
+    /* iOS Touch Enhancement */
+    .navtab button:focus {
+      outline: 2px solid #007aff;
+      outline-offset: 2px;
+    }
+    
+    .tabsec { 
+      display: none; 
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .tabsec.show { 
+      display: block; 
+      opacity: 1;
+    }
+    
+    /* Import Sections */
+    .import-section {
+      background: #fbfbfd;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 32px;
+      border: 1px solid #e5e5e7;
+    }
+    .import-section .mini {
+      font-size: 15px;
+      color: #6e6e73;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .import-section .flexbtns {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .import-section button, .import-section a {
+      font-size: 15px;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid #d2d2d7;
+      background: #fff;
+      color: #1d1d1f;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s ease;
+      /* iOS Enhancement */
+      -webkit-appearance: none;
+      touch-action: manipulation;
+      min-height: 44px;
+    }
+    .import-section button:hover, .import-section a:hover {
+      border-color: #007aff;
+      color: #007aff;
+    }
+    .import-section button:active {
+      transform: scale(0.95);
+    }
+    .import-section .btn-clear {
+      border-color: #ff9500;
+      color: #ff9500;
+    }
+    .import-section .btn-clear:hover {
+      background: #ff9500;
+      color: white;
+    }
+    .import-section .prompt-box {
+      background: #f5f5f7;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0 24px 0;
+      font-size: 15px;
+      color: #6e6e73;
+      line-height: 1.4;
+    }
+    .import-section label {
+      font-size: 17px;
+      color: #1d1d1f;
+      margin-bottom: 8px;
+      display: block;
+      font-weight: 500;
+    }
+    .import-section textarea {
+      width: 100%;
+      height: 80px;
+      resize: vertical;
+      border-radius: 8px;
+      border: 1px solid #d2d2d7;
+      font-size: 15px;
+      background: #fff;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+      margin-bottom: 16px;
+      /* iOS Enhancement */
+      -webkit-appearance: none;
+    }
+    .import-section textarea:focus {
+      outline: none;
+      border-color: #007aff;
+    }
+    
+    /* Tables */
+    .table-container {
+      margin: 32px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .table-container h2 {
+      color: #1877F2;
+      font-size: 24px;
+      font-weight: 600;
+      margin: 48px 0 24px 0;
+      letter-spacing: -0.3px;
+    }
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e5e5e7;
+      min-width: 900px;
+    }
+    th, td {
+      text-align: center;
+      padding: 16px 10px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    th {
+      background: #f5f5f7;
+      font-weight: 600;
+      color: #1d1d1f;
+      border-bottom: 1px solid #e5e5e7;
+    }
+    tr:nth-child(even) td {
+      background: #fafbfc;
+    }
+    tr:nth-child(odd) td {
+      background: #ffffff;
+    }
+    tr:not(:last-child) td {
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .totale {
+      font-weight: 600;
+      background: #f5f5f7 !important;
+    }
+    input.editable, select.editable {
+      width: 100%;
+      min-width: 80px;
+      font-size: 14px;
+      border: none;
+      background: transparent;
+      text-align: center;
+      color: #1d1d1f;
+      padding: 4px 2px;
+      /* iOS Enhancement */
+      -webkit-appearance: none;
+      border-radius: 4px;
+    }
+    input.editable:focus, select.editable:focus {
+      outline: 1px solid #007aff;
+      border-radius: 4px;
+    }
+    input.editable.positive {
+      color: #34c759;
+      font-weight: 600;
+    }
+    input.editable.negative {
+      color: #ff3b30;
+      font-weight: 600;
+    }
+    
+    /* Colonne specifiche */
+    .col-partita {
+      max-width: 200px;
+      white-space: normal;
+      text-align: left;
+      padding-left: 12px;
+    }
+    .col-sintesi {
+      max-width: 180px;
+      white-space: normal;
+      font-size: 12px;
+      text-align: left;
+      padding-left: 12px;
+    }
+    .col-data { width: 120px; }
+    .col-ora { width: 80px; }
+    .col-quota { width: 80px; }
+    .col-prob { width: 80px; }
+    .col-importo { width: 100px; }
+    .col-azioni { width: 120px; }
+
+    /* Rischio Styling */
+    .risk-low { color: #34c759; font-weight: 600; }
+    .risk-medium { color: #ff9500; font-weight: 600; }
+    .risk-high { color: #ff3b30; font-weight: 600; }
+    .risk-exceeded { color: #ff3b30; font-weight: 800; animation: blink-red 1s infinite; }
+    @keyframes blink-red { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+    /* Buttons - Enhanced for iOS */
+    .btn-play {
+      background: #34c759;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+      margin: 2px;
+      /* iOS Enhancement */
+      -webkit-appearance: none;
+      touch-action: manipulation;
+      min-height: 32px;
+    }
+    .btn-play:hover {
+      background: #30a948;
+    }
+    .btn-play:active {
+      transform: scale(0.95);
+    }
+    
+    .btn-delete {
+      background: #ff3b30;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      margin: 2px;
+      /* iOS Enhancement */
+      -webkit-appearance: none;
+      touch-action: manipulation;
+      min-height: 32px;
+    }
+    .btn-delete:hover {
+      background: #d12b20;
+    }
+    .btn-delete:active {
+      transform: scale(0.95);
+    }
+    
+    .btn-trash {
+      background: #ff9500;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      /* iOS Enhancement */
+      -webkit-appearance: none;
+      touch-action: manipulation;
+      min-height: 44px;
+    }
+    .btn-trash:hover {
+      background: #e8870e;
+    }
+    .btn-trash:active {
+      transform: scale(0.95);
+    }
+    
+    /* Bilancio Dashboard */
+    .bilancio-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+      padding: 32px;
+      background: #f8f9fa;
+      border-radius: 12px;
+      border: 1px solid #e9ecef;
+    }
+    .bilancio-card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #e5e5e7;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .bilancio-card h3 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      color: #6e6e73;
+      font-weight: 500;
+    }
+    .bilancio-card .value {
+      font-size: 28px;
+      font-weight: 600;
+      color: #1d1d1f;
+      margin: 0;
+    }
+    .bilancio-card .value.positive { color: #34c759; }
+    .bilancio-card .value.negative { color: #ff3b30; }
+    
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .filters select {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid #d2d2d7;
+      background: #fff;
+      font-size: 15px;
+      /* iOS Enhancement */
+      -webkit-appearance: none;
+      min-height: 44px;
+    }
+    .filters button {
+      font-size: 15px;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 1px solid #d2d2d7;
+      background: #fff;
+      color: #1d1d1f;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s ease;
+      /* iOS Enhancement */
+      -webkit-appearance: none;
+      touch-action: manipulation;
+      min-height: 44px;
+    }
+    .filters button:hover {
+      border-color: #007aff;
+      color: #007aff;
+    }
+    .filters button:active {
+      transform: scale(0.95);
+    }
+    .filters .btn-trash {
+      border-color: #ff9500;
+      color: #ff9500;
+    }
+    .filters .btn-trash:hover {
+      background: #ff9500;
+      color: white;
+    }
+    
+    /* Scommesse Table Enhanced */
+    #scommesseTable {
+      font-size: 13px;
+    }
+    #scommesseTable th, #scommesseTable td {
+      padding: 14px 8px;
+    }
+    #scommesseTable .col-partita {
+      min-width: 160px;
+    }
+    #scommesseTable .col-giocata {
+      min-width: 100px;
+    }
+    #scommesseTable .col-risultato {
+      font-weight: 600;
+    }
+    
+    /* Toast */
+    .toastpop {
+      position: fixed;
+      left: 50%;
+      transform: translate(-50%, 0);
+      bottom: 32px;
+      min-width: 200px;
+      max-width: 400px;
+      background: #1d1d1f;
+      padding: 12px 20px;
+      font-size: 15px;
+      z-index: 9999;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 500;
+      display: none;
+      text-align: center;
+    }
+    .toastpop.err {
+      background: #ff3b30;
+    }
+    
+    /* Sync Status */
+    .sync-status {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      z-index: 1000;
+      display: none;
+    }
+    .sync-status.online {
+      background: #34c759;
+      color: white;
+    }
+    .sync-status.offline {
+      background: #ff9500;
+      color: white;
+    }
+    .sync-status.syncing {
+      background: #007aff;
+      color: white;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+    
+    .footer {
+      color: #86868b;
+      font-size: 13px;
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid #f5f5f7;
+    }
+    
+    /* Responsive */
+    @media only screen and (max-width: 1200px) {
+      .wrapper {
+        max-width: 95vw;
+        margin: 32px auto;
+        padding: 32px 24px;
+      }
+      .bilancio-dashboard {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 24px;
+      }
+      table {
+        min-width: 800px;
+      }
+    }
+
+    /* iPad Specific Enhancements */
+    @media only screen and (max-width: 1024px) {
+      .navtab button {
+        font-size: 15px;
+        padding: 14px 16px;
+        min-height: 48px;
+      }
+      .import-section button, .import-section a {
+        min-height: 48px;
+        padding: 12px 24px;
+      }
+      .filters button {
+        min-height: 48px;
+        padding: 12px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="toastpop" id="toastpop"></div>
+  <div class="sync-status" id="syncStatus">Offline</div>
+  
+  <h1>BetScore</h1>
+  
+  <div class="navtab">
+    <button class="act" id="tab1b" data-tab="1">Prompt & Import</button>
+    <button id="tab2b" data-tab="2">Analisi Kelly</button>
+    <button id="tab3b" data-tab="3">Scommesse</button>
+    <button id="tab4b" data-tab="4">Bankroll & Rischio</button>
+    <button id="tab5b" data-tab="5">Exchange Trading</button>
+  </div>
+  
+  <div class="tabsec show" id="tab1">
+    <div class="import-section">
+      <div class="mini">Prompt AI "partite Kelly Over 1.5" - Perplexity/ChatGPT</div>
+      <div class="flexbtns">
+        <a href="https://www.perplexity.ai/" target="_blank">Apri Perplexity</a>
+        <button id="copyPromptBtn">📋 Copia Prompt</button>
+        <button class="btn-clear" id="clearPromptBtn">🗑️ Cancella</button>
+      </div>
+      <div class="prompt-box" id="promptBox"></div>
+      
+      <label for="respAI">Risposta AI (data;orario;partita;probabilità)</label>
+      <textarea id="respAI" placeholder="Esempio: 2025-01-15;18:30;Rangers - Genk;85"></textarea>
+      <button id="importAIBtn">🚀 Importa tabella Kelly</button>
+    </div>
+    
+    <div class="import-section">
+      <div class="mini">Prompt AI "tabella esperto/avanzata"</div>
+      <div class="flexbtns">
+        <button id="copyPrompt2Btn">📋 Copia Prompt</button>
+        <button class="btn-clear" id="clearPrompt2Btn">🗑️ Cancella</button>
+      </div>
+      <div class="prompt-box" id="promptBox2"></div>
+      
+      <label for="advBox">Risposta AI (partita;data;orario;%Over1.5;%BTTS;Q Over1.5;Q BTTS;xG Casa;Forma Casa;Importanza;Sintesi)</label>
+      <textarea id="advBox" placeholder="Esempio: Rangers - Genk;2025-01-15;18:30;79;64;1.75;1.85;1.9;Buona;Alta;Partita offensiva..."></textarea>
+      <button id="importAdvBtn">🧾 Importa tabella estesa</button>
+      
+      <div class="mini">
+        Formato: partita;data;orario;%Over1.5;%BTTS;Q Over1.5;Q BTTS;xG Casa;Forma Casa;Importanza;Sintesi
+      </div>
+    </div>
+  </div>
+  
+  <div class="tabsec" id="tab2">
+    <div class="table-container">
+      <h2>Tabella Kelly Over 1,5</h2>
+      <table id="tabella">
+        <thead>
+          <tr>
+            <th class="col-data">Data</th>
+            <th class="col-ora">Orario</th>
+            <th class="col-partita">Partita</th>
+            <th class="col-quota">Quota O1.5</th>
+            <th class="col-prob">Prob %</th>
+            <th class="col-importo">Puntata (€)</th>
+            <th class="col-importo">Utile (€)</th>
+            <th class="col-azioni">Azioni</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr class="totale">
+            <td colspan="5">Totale giornata</td>
+            <td id="totStake">0.00</td>
+            <td id="totProfit">0.00</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    
+    <div class="table-container">
+      <h2>Tabella parametri esperto</h2>
+      <table id="tabAdv">
+        <thead id="advHead"></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div class="tabsec" id="tab3">
+    <div class="bilancio-dashboard">
+      <div class="bilancio-card">
+        <h3>Totale Investito</h3>
+        <p class="value" id="totInvestito">0.00 €</p>
+      </div>
+      <div class="bilancio-card">
+        <h3>Totale Vinto</h3>
+        <p class="value positive" id="totVinto">0.00 €</p>
+      </div>
+      <div class="bilancio-card">
+        <h3>Profit/Loss</h3>
+        <p class="value" id="profitLoss">0.00 €</p>
+      </div>
+      <div class="bilancio-card">
+        <h3>ROI</h3>
+        <p class="value" id="roi">0.00 %</p>
+      </div>
+    </div>
+    
+    <div class="filters">
+      <select id="periodoFilter">
+        <option value="all">Tutto</option>
+        <option value="week">Questa settimana</option>
+        <option value="month">Questo mese</option>
+        <option value="3months">Ultimi 3 mesi</option>
+        <option value="year">Anno corrente</option>
+      </select>
+      <button id="addNuovaScommessaBtn">➕ Nuova Scommessa</button>
+      <button id="exportScommesseBtn">📊 Esporta CSV/PDF</button>
+      <button class="btn-trash" id="clearAllScommesseBtn">🗑️ Svuota tutto</button>
+      <button id="testFirebaseBtn">🔥 Test Firebase</button>
+      <button id="syncFirebaseBtn">🔄 Sincronizza ora</button>
+    </div>
+    
+    <div class="table-container">
+      <h2>Scommesse</h2>
+      <table id="scommesseTable">
+        <thead>
+          <tr>
+            <th class="col-data">Data</th>
+            <th class="col-ora">Ora</th>
+            <th class="col-partita">Partita</th>
+            <th class="col-giocata">Giocata</th>
+            <th class="col-quota">Quota</th>
+            <th class="col-importo">Importo (€)</th>
+            <th class="col-importo col-risultato">Risultato (€)</th>
+            <th class="col-giocata">Status</th>
+            <th class="col-azioni">Azioni</th>
+          </tr>
+        </thead>
+        <tbody id="scommesseBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tabsec" id="tab4">
+    <div class="import-section">
+      <h2>Impostazioni Bankroll e Rischio</h2>
+      <div class="bilancio-dashboard" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+        <div class="bilancio-card">
+          <h3>Bankroll Totale (€)</h3>
+          <input id="bankrollTotale" class="editable" type="number" step="100" value="1000">
+        </div>
+        <div class="bilancio-card">
+          <h3>Rischio Max per Puntata (%)</h3>
+          <input id="maxRiskPercent" class="editable" type="number" step="0.5" min="0.5" max="5" value="2">
+        </div>
+        <div class="bilancio-card">
+          <h3>Importo Max Puntata (€)</h3>
+          <p class="value" id="maxStakeAmount">20.00 €</p>
+        </div>
+        <div class="bilancio-card">
+          <h3>Rischio Totale Esposto (€)</h3>
+          <p class="value" id="totalExposedRisk">0.00 €</p>
+        </div>
+        <div class="bilancio-card">
+          <h3>% Rischio Totale</h3>
+          <p class="value" id="totalRiskPercent">0.00 %</p>
+        </div>
+      </div>
+      <div class="mini" id="riskWarning" style="color:#ff3b30;font-weight:600;display:none;">
+        ⚠️ Attenzione: Il rischio totale supera il 10% del tuo Bankroll! Gestisci le scommesse in corso.
+      </div>
+    </div>
+  </div>
+
+  <div class="tabsec" id="tab5">
+    <div class="import-section">
+        <h2>Pianificazione Trade (Back → Lay)</h2>
+        <div class="mini">Definisci i parametri di ingresso e calcola l'uscita per il **Green Up** (profitto uniforme) o **Stop-Loss**.</div>
+        
+        <div class="bilancio-dashboard" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            <div class="bilancio-card">
+                <h3>Partita Selezionata</h3>
+                <select id="tradeMatchSelect" class="editable" style="width:100%;">
+                    <option value="">-- Seleziona Partita --</option>
+                </select>
+            </div>
+
+            <div class="bilancio-card">
+                <h3>Bankroll Max Puntata</h3>
+                <p class="value" id="tradeMaxStake">- €</p>
+            </div>
+            <div class="bilancio-card" style="background: #e6f7e9;">
+                <h3>Importo MAX Rispettato</h3>
+                <p class="value" id="entryStakeRisk">- €</p>
+            </div>
+            <div class="bilancio-card" style="background: #ffe6e6;">
+                <h3>Rischio Trading Totale</h3>
+                <p class="value negative" id="tradeTotalRisk">0.00 €</p>
+            </div>
+        </div>
+
+        <h3 style="font-size:1.24em; margin-top:21px; margin-bottom:11px; color:#135cab;">Strategia di Ingresso/Uscita</h3>
+
+        <div class="bilancio-dashboard" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            
+            <div class="bilancio-card">
+                <h3>Quota di Ingresso (Back)</h3>
+                <input id="entryOdds" class="editable" type="number" step="0.01" value="1.75">
+            </div>
+
+            <div class="bilancio-card">
+                <h3>Importo Iniziale (€)</h3>
+                <input id="entryStake" class="editable" type="number" step="1" value="10">
+            </div>
+            
+            <div class="bilancio-card">
+                <h3>Quota Target Uscita (Lay)</h3>
+                <input id="exitOdds" class="editable" type="number" step="0.01" value="1.50">
+            </div>
+
+            <div class="bilancio-card">
+                <h3>Stop-Loss (Quota Lay)</h3>
+                <input id="stopLossOdds" class="editable" type="number" step="0.01" value="2.00">
+            </div>
+        </div>
+
+        <h3 style="font-size:1.24em; margin-top:21px; margin-bottom:11px; color:#135cab;">Risultati di Trading</h3>
+
+        <div class="bilancio-dashboard" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+            <div class="bilancio-card" style="background: #e6f7e9;">
+                <h3>Contropuntata Necessaria (Lay)</h3>
+                <p class="value" id="neededLayStake">0.00 €</p>
+            </div>
+            <div class="bilancio-card" style="background: #e6f7e9;">
+                <h3>Profitto Assicurato (Green Up)</h3>
+                <p class="value positive" id="assuredProfit">0.00 €</p>
+            </div>
+            <div class="bilancio-card" style="background: #ffe6e6;">
+                <h3>Perdita Stop-Loss Max</h3>
+                <p class="value negative" id="maxLossAmount">0.00 €</p>
+            </div>
+        </div>
+        
+        <button id="saveTradeBtn" style="margin-top:24px; width:100%; padding:12px 24px; background:#007aff; color:white; border:none; border-radius:8px; font-size:15px; font-weight:500; cursor:pointer; -webkit-appearance: none; touch-action: manipulation; min-height: 48px;">
+            ➕ Aggiungi Strategia alla Tabella
+        </button>
+
+        <div class="table-container">
+          <h2>Tabella Strategie Exchange Giornaliere</h2>
+          
+          <div class="filters" style="margin-bottom: 16px;">
+            <button id="exportTradeStrategyBtn">📊 Esporta CSV/PDF</button>
+            <button class="btn-trash" id="clearAllTradeStrategyBtn">🗑️ Cancella Tutto</button>
+            <button id="syncTradeBtn">🔄 Sincronizza Strategie</button>
+          </div>
+          
+          <table id="tradeStrategyTable">
+            <thead>
+              <tr>
+                <th class="col-data">Data/Ora</th>
+                <th class="col-partita">Partita</th>
+                <th class="col-quota">Ingresso (Back)</th>
+                <th class="col-importo">Stake (€)</th>
+                <th class="col-quota">Uscita (Lay)</th>
+                <th class="col-importo">Contropuntata (€)</th>
+                <th class="col-risultato">Profitto Assicurato (€)</th>
+                <th class="col-giocata">Stop-Loss (Quota)</th>
+                <th class="col-azioni">Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="tradeStrategyBody">
+            </tbody>
+          </table>
+        </div>
+
+    </div>
+  </div>
+  
+  <div class="footer">
+    BetScore • Analisi Kelly per scommesse sportive
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+// Variabili globali per la configurazione del Bankroll
+let BANKROLL_TOTAL = 1000;
+let MAX_RISK_PERCENT = 2;
+
+// Firebase Configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyCExElVqiSs6MlgwlKNs-H0bXlaTQ-1u50",
+  authDomain: "betscore-86413.firebaseapp.com",
+  projectId: "betscore-86413",
+  storageBucket: "betscore-86413.firebasestorage.app",
+  messagingSenderId: "351913339996",
+  appId: "1:351913339996:web:b23dae10ef8fef0ff7ca99",
+  measurementId: "G-GVC60QV7FQ"
+};
+
+// Initialize Firebase
+let db = null;
+let isOnline = false;
+
+try {
+  const storedConfig = localStorage.getItem('bankrollConfig');
+  if(storedConfig) {
+    const config = JSON.parse(storedConfig);
+    BANKROLL_TOTAL = config.bankroll;
+    MAX_RISK_PERCENT = config.maxRisk;
+  }
+
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.firestore();
+  isOnline = true;
+  console.log("Firebase initialized successfully");
+  updateSyncStatus('online');
+} catch (error) {
+  console.log("Firebase not configured, using localStorage only");
+  updateSyncStatus('offline');
+}
+
+let actTab = 1;
+let data = [];
+let advData = [];
+let scommesse = [];
+let tradeStrategy = [];
+
+// SYNC STATUS MANAGEMENT
+function updateSyncStatus(status) {
+  const syncElement = document.getElementById('syncStatus');
+  if (!syncElement) return;
+  
+  syncElement.className = 'sync-status ' + status;
+  syncElement.style.display = 'block';
+  
+  switch(status) {
+    case 'online':
+      syncElement.innerText = '🟢 Online';
+      break;
+    case 'offline':
+      syncElement.innerText = '🔴 Offline';
+      break;
+    case 'syncing':
+      syncElement.innerText = '🔄 Sync...';
+      break;
+  }
+  
+  setTimeout(() => {
+    if(status !== 'offline') {
+      syncElement.style.display = 'none';
+    }
+  }, 3000);
+}
+
+// TAB SWITCHING - Fixed for iOS
+function switchTab(i) {
+  actTab = i;
+  
+  // Hide all tabs
+  for(let j = 1; j <= 5; j++) {
+    const tab = document.getElementById('tab' + j);
+    const btn = document.getElementById('tab' + j + 'b');
+    if(tab) {
+      tab.classList.remove('show');
+    }
+    if(btn) {
+      btn.classList.remove('act');
+    }
+  }
+  
+  // Show active tab
+  const activeTab = document.getElementById('tab' + i);
+  const activeBtn = document.getElementById('tab' + i + 'b');
+  if(activeTab) {
+    activeTab.classList.add('show');
+  }
+  if(activeBtn) {
+    activeBtn.classList.add('act');
+  }
+  
+  // Tab-specific logic
+  if(i === 2) render();
+  if(i === 3) {
+    loadScommesse();
+    renderScommesse();
+    updateBilancio();
+  }
+  if(i === 4) {
+    updateBankrollStats(true); 
+  }
+  if(i === 5) {
+    updateBankrollStats(true); 
+    populateTradeMatchSelect();
+    calculateTrade();
+    loadTradeStrategy();
+    renderTradeStrategyTable();
+  }
+  
+  showToast(`Tab ${i} attivato!`);
+}
+
+// iOS-Compatible Event Listeners
+function initializeEventListeners() {
+  // Tab navigation
+  document.querySelectorAll('.navtab button').forEach(button => {
+    const tabNumber = parseInt(button.getAttribute('data-tab'));
+    
+    // Multiple event types for iOS compatibility
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      switchTab(tabNumber);
+    });
+    
+    button.addEventListener('touchend', function(e) {
+      e.preventDefault();
+      switchTab(tabNumber);
+    });
+    
+    // iOS focus support
+    button.addEventListener('focus', function() {
+      this.style.outline = '2px solid #007aff';
+    });
+    
+    button.addEventListener('blur', function() {
+      this.style.outline = 'none';
+    });
+  });
+
+  // Button event listeners
+  const buttonMappings = [
+    { id: 'copyPromptBtn', func: copyPrompt },
+    { id: 'clearPromptBtn', func: clearPrompt },
+    { id: 'importAIBtn', func: importAI },
+    { id: 'copyPrompt2Btn', func: copyPrompt2 },
+    { id: 'clearPrompt2Btn', func: clearPrompt2 },
+    { id: 'importAdvBtn', func: importAdv },
+    { id: 'addNuovaScommessaBtn', func: addNuovaScommessa },
+    { id: 'exportScommesseBtn', func: exportScommesse },
+    { id: 'clearAllScommesseBtn', func: clearAllScommesse },
+    { id: 'testFirebaseBtn', func: testFirebase },
+    { id: 'syncFirebaseBtn', func: syncFromFirebase },
+    { id: 'saveTradeBtn', func: addTradeToStrategy },
+    { id: 'exportTradeStrategyBtn', func: exportTradeStrategy },
+    { id: 'clearAllTradeStrategyBtn', func: clearAllTradeStrategy },
+    { id: 'syncTradeBtn', func: syncTradeStrategy }
+  ];
+
+  buttonMappings.forEach(mapping => {
+    const element = document.getElementById(mapping.id);
+    if(element) {
+      element.addEventListener('click', mapping.func);
+      element.addEventListener('touchend', function(e) {
+        e.preventDefault();
+        mapping.func();
+      });
+    }
+  });
+
+  // Input change listeners
+  const bankrollInput = document.getElementById('bankrollTotale');
+  const riskInput = document.getElementById('maxRiskPercent');
+  const periodoFilter = document.getElementById('periodoFilter');
+  const tradeMatchSelect = document.getElementById('tradeMatchSelect');
+
+  if(bankrollInput) {
+    bankrollInput.addEventListener('change', updateBankrollStats);
+    bankrollInput.addEventListener('input', updateBankrollStats);
+  }
+  
+  if(riskInput) {
+    riskInput.addEventListener('change', updateBankrollStats);
+    riskInput.addEventListener('input', updateBankrollStats);
+  }
+  
+  if(periodoFilter) {
+    periodoFilter.addEventListener('change', filterScommesse);
+  }
+  
+  if(tradeMatchSelect) {
+    tradeMatchSelect.addEventListener('change', function() {
+      loadMatchOdds(this.value);
+    });
+  }
+
+  // Trading inputs
+  const tradingInputs = ['entryOdds', 'entryStake', 'exitOdds', 'stopLossOdds'];
+  tradingInputs.forEach(id => {
+    const element = document.getElementById(id);
+    if(element) {
+      element.addEventListener('change', calculateTrade);
+      element.addEventListener('input', calculateTrade);
+    }
+  });
+}
+
+function showToast(msg, err){
+  let tp = document.getElementById('toastpop');
+  tp.classList.toggle('err', !!err);
+  tp.innerText = msg;
+  tp.style.display = 'block';
+  setTimeout(() => {tp.style.display = 'none';}, 2500);
+}
+
+// PROMPTS
+const PROMPT = `Cerca tra i principali portali, trend e statistiche calcio, seleziona le 8-10 partite con la più alta probabilità Over 1,5 gol di oggi. Rispondi in formato CSV: data;orario;partita;probabilità.`;
+document.getElementById('promptBox').innerText = PROMPT;
+
+const PROMPT2 = `Genera una tabella CSV delle partite top della giornata con queste colonne: partita;data;orario;%Over1.5;%BTTS;Q Over1.5;Q BTTS;xG Casa;Forma Casa;Importanza;Sintesi.`;
+document.getElementById('promptBox2').innerText = PROMPT2;
+
+function copyPrompt(){
+  navigator.clipboard.writeText(PROMPT);
+  showToast('Prompt Kelly copiato negli appunti!');
+}
+
+function copyPrompt2(){
+  navigator.clipboard.writeText(PROMPT2);
+  showToast('Prompt esteso copiato negli appunti!');
+}
+
+function clearPrompt(){
+  document.getElementById('respAI').value = '';
+  showToast('Campo prompt cancellato!');
+}
+
+function clearPrompt2(){
+  document.getElementById('advBox').value = '';
+  showToast('Campo prompt avanzato cancellato!');
+}
+
+// IMPORT FUNCTIONS
+function importAI() {
+  const txt = document.getElementById('respAI').value.trim();
+  if(!txt) {
+    showToast('Nessun dato da importare!', true);
+    return;
+  }
+  
+  let lines = txt.split('\n'), arr = [], ok = false;
+  
+  for(let l of lines){
+    l = l.trim(); 
+    if(!l || l.startsWith('Data') || l.startsWith('Orario') || l.startsWith('Partita')) continue;
+    
+    let parts = l.split(';').map(a => a.trim());
+    if(parts.length >= 3) {
+      let [date, time, match, prob] = parts;
+      if(match) {
+        arr.push({
+          date: date || new Date().toISOString().split('T')[0], 
+          time: time || '', 
+          match: match || '', 
+          quote: 1.40, 
+          prob: parseInt(prob) || 85
+        });
+        ok = true;
+      }
+    }
+  }
+  
+  if(ok) {
+    data = arr; 
+    showToast(`${arr.length} partite importate nella tabella Kelly!`);
+    document.getElementById('respAI').value = '';
+    render();
+  } else {
+    showToast('Formato dati non valido. Usa: data;orario;partita;probabilità', true);
+  }
+}
+
+function importAdv() {
+  let txt = document.getElementById('advBox').value.trim();
+  if(!txt) {
+    showToast('Nessun dato da importare!', true);
+    return;
+  }
+  
+  let lines = txt.split('\n'), header, head = "", n = 0;
+  let arr = [];
+  
+  for(let l of lines){
+    l = l.trim();
+    if(!l) continue;
+    
+    if(!header && l.includes(';')){
+      header = l.split(';').map(h => h.trim());
+      head = header.map(h => `<th>${h}</th>`).join('');
+      continue;
+    }
+    
+    if(l.includes(';') && header) {
+      let linepart = l.split(';').map(h => h.trim());
+      
+      let isHeaderRow = false;
+      for(let i = 0; i < Math.min(linepart.length, header.length); i++) {
+        if(linepart[i].toLowerCase() === header[i].toLowerCase()) {
+          isHeaderRow = true;
+          break;
+        }
+      }
+      
+      if(!isHeaderRow && linepart.length >= 3) {
+        arr.push(linepart);
+        n++;
+      }
+    }
+  }
+  
+  if(n > 0) {
+    advData = arr;
+    document.getElementById('advHead').innerHTML = head ? `<tr>${head}<th class="col-azioni">Azioni</th></tr>` : "";
+    renderAdvTable();
+    showToast(`${n} partite importate nella tabella estesa!`);
+    document.getElementById('advBox').value = '';
+  } else {
+    showToast('Formato dati non valido. Controlla il formato CSV.', true);
+  }
+}
+
+// KELLY TABLE FUNCTIONS
+function deleteRow(i) { 
+  data.splice(i, 1); 
+  render();
+  showToast('Partita eliminata!');
+}
+
+function onEditRow(i, key, val){ 
+  data[i][key] = val; 
+  render();
+}
+
+function playFromKelly(i) {
+  const match = data[i];
+  const scommessa = {
+    id: Date.now(),
+    data: match.date,
+    ora: match.time,
+    partita: match.match,
+    giocata: 'Over 1.5',
+    quota: match.quote,
+    importo: 0,
+    risultato: 0,
+    status: 'In corso',
+    timestamp: new Date()
+  };
+  
+  scommesse.push(scommessa);
+  saveScommessa(scommessa);
+  showToast('Partita aggiunta alle scommesse!');
+  
+  setTimeout(() => switchTab(3), 500);
+}
+
+function render() {
+  if(actTab !== 2) return;
+  
+  const tbody = document.querySelector('#tabella tbody');
+  const bankroll = BANKROLL_TOTAL;
+  let rows = '', stakes = [], profits = [], kellyUnscaled = [];
+  
+  if(!data || !data.length){
+    tbody.innerHTML = '';
+    document.getElementById('totStake').innerText = "0.00";
+    document.getElementById('totProfit').innerText = "0.00";
+    return;
+  }
+  
+  data.forEach((r, i) => {
+    let p = r.prob / 100, b = r.quote - 1;
+    let kelly = (b * p - (1 - p)) / b; 
+    kelly = (kelly > 0) ? kelly : 0;
+    kellyUnscaled.push(kelly);
+  });
+  
+  let totalUnscaled = kellyUnscaled.reduce((a, b) => a + b, 0);
+  stakes = kellyUnscaled.map(k => (totalUnscaled > 0) ? +(bankroll * k / totalUnscaled).toFixed(2) : 0);
+  profits = stakes.map((s, i) => +(s * (data[i].quote - 1)).toFixed(2));
+  
+  data.forEach((r, i) => {
+    rows += `<tr>
+      <td class="col-data"><input class="editable" type="date" value="${r.date}" onchange="onEditRow(${i},'date',this.value)"></td>
+      <td class="col-ora"><input class="editable" type="time" value="${r.time}" onchange="onEditRow(${i},'time',this.value)"></td>
+      <td class="col-partita"><input class="editable" type="text" value="${r.match}" onchange="onEditRow(${i},'match',this.value)"></td>
+      <td class="col-quota"><input class="editable" type="number" step="0.01" value="${r.quote}" onchange="onEditRow(${i},'quote',parseFloat(this.value))"></td>
+      <td class="col-prob"><input class="editable" type="number" min="50" max="99" value="${r.prob}" onchange="onEditRow(${i},'prob',parseInt(this.value))"></td>
+      <td class="col-importo">${stakes[i]}</td>
+      <td class="col-importo">${profits[i]}</td>
+      <td class="col-azioni">
+        <button class="btn-play" onclick="playFromKelly(${i})">Gioca</button>
+        <button class="btn-delete" onclick="deleteRow(${i})">×</button>
+      </td>
+    </tr>`;
+  });
+  
+  tbody.innerHTML = rows;
+  document.getElementById('totStake').innerText = stakes.reduce((a, b) => a + b, 0).toFixed(2);
+  document.getElementById('totProfit').innerText = profits.reduce((a, b) => a + b, 0).toFixed(2);
+}
+
+function renderAdvTable() {
+  const tbody = document.getElementById('tabAdv').querySelector('tbody');
+  let rows = '';
+  
+  advData.forEach((row, i) => {
+    rows += `<tr>`;
+    row.forEach((cell, j) => {
+      if(j === 0) rows += `<td class="col-partita">${cell}</td>`;
+      else if(j === 1) rows += `<td class="col-data">${cell}</td>`;
+      else if(j === 2) rows += `<td class="col-ora">${cell}</td>`;
+      else if(row.length > 10 && j === row.length - 1) rows += `<td class="col-sintesi">${cell}</td>`;
+      else rows += `<td>${cell}</td>`;
+    });
+    rows += `<td class="col-azioni"><button class="btn-play" onclick="playFromAdv(${i})">Gioca</button></td></tr>`;
+  });
+  
+  tbody.innerHTML = rows;
+}
+
+function playFromAdv(i) {
+  const row = advData[i];
+  const scommessa = {
+    id: Date.now(),
+    data: row[1] || new Date().toISOString().split('T')[0],
+    ora: row[2] || '',
+    partita: row[0] || '',
+    giocata: 'Over 1.5',
+    quota: parseFloat(row[5]) || 1.5,
+    importo: 0,
+    risultato: 0,
+    status: 'In corso',
+    timestamp: new Date()
+  };
+  
+  scommesse.push(scommessa);
+  saveScommessa(scommessa);
+  showToast('Partita aggiunta alle scommesse!');
+  
+  setTimeout(() => switchTab(3), 500);
+}
+
+// SCOMMESSE FUNCTIONS - IMPROVED SYNC
+async function loadScommesse() {
+  try {
+    if(db && isOnline) {
+      updateSyncStatus('syncing');
+      const snapshot = await db.collection('scommesse').orderBy('timestamp', 'desc').get();
+      scommesse = [];
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        data.id = doc.id;
+        // Convert Firestore timestamp to JavaScript Date if needed
+        if(data.timestamp && data.timestamp.toDate) {
+          data.timestamp = data.timestamp.toDate();
+        }
+        scommesse.push(data);
+      });
+      
+      // Update localStorage with Firebase data
+      localStorage.setItem('betscore_scommesse', JSON.stringify(scommesse));
+      updateSyncStatus('online');
+      console.log(`Loaded ${scommesse.length} scommesse from Firebase`);
+      return;
+    }
+  } catch (error) {
+    console.log('Error loading from Firebase:', error);
+    updateSyncStatus('offline');
+  }
+  
+  // Fallback to localStorage
+  const saved = localStorage.getItem('betscore_scommesse');
+  if(saved) {
+    scommesse = JSON.parse(saved);
+    console.log(`Loaded ${scommesse.length} scommesse from localStorage`);
+  }
+}
+
+async function saveScommessa(scommessa) {
+  // Always save to localStorage first
+  localStorage.setItem('betscore_scommesse', JSON.stringify(scommesse));
+  
+  // Try to save to Firebase
+  try {
+    if(db && isOnline) {
+      updateSyncStatus('syncing');
+      const docRef = await db.collection('scommesse').doc(scommessa.id.toString()).set({
+        ...scommessa,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      updateSyncStatus('online');
+      console.log('Saved to Firebase:', scommessa.id);
+    }
+  } catch (error) {
+    console.log('Firebase save failed:', error);
+    updateSyncStatus('offline');
+  }
+}
+
+async function syncFromFirebase() {
+  if(!db) {
+    showToast('Firebase non configurato!', true);
+    return;
+  }
+  
+  try {
+    updateSyncStatus('syncing');
+    showToast('Sincronizzazione in corso...');
+    
+    // Load from Firebase
+    await loadScommesse();
+    await loadTradeStrategy();
+    
+    // Re-render everything
+    renderScommesse();
+    updateBilancio();
+    renderTradeStrategyTable();
+    
+    showToast('Sincronizzazione completata!');
+  } catch (error) {
+    showToast('Errore durante la sincronizzazione!', true);
+    updateSyncStatus('offline');
+  }
+}
+
+function addNuovaScommessa() {
+  const nuovaScommessa = {
+    id: Date.now(),
+    data: new Date().toISOString().split('T')[0],
+    ora: '',
+    partita: '',
+    giocata: 'Over 1.5',
+    quota: 1.5,
+    importo: 0,
+    risultato: 0,
+    status: 'In corso',
+    timestamp: new Date()
+  };
+  
+  scommesse.unshift(nuovaScommessa);
+  saveScommessa(nuovaScommessa);
+  renderScommesse();
+  updateBilancio();
+  showToast('Nuova scommessa aggiunta!');
+}
+
+function renderScommesse() {
+  const tbody = document.getElementById('scommesseBody');
+  let rows = '';
+  
+  const filteredScommesse = filterScommesseByPeriod();
+  
+  if(filteredScommesse.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:40px;color:#6e6e73;">Nessuna scommessa presente</td></tr>';
+    return;
+  }
+  
+  filteredScommesse.forEach((s) => {
+    const risultatoClass = s.risultato > 0 ? 'positive' : s.risultato < 0 ? 'negative' : '';
+    
+    rows += `<tr>
+      <td class="col-data"><input class="editable" type="date" value="${s.data}" onchange="updateScommessa(${s.id},'data',this.value)"></td>
+      <td class="col-ora"><input class="editable" type="time" value="${s.ora}" onchange="updateScommessa(${s.id},'ora',this.value)"></td>
+      <td class="col-partita"><input class="editable" type="text" value="${s.partita}" onchange="updateScommessa(${s.id},'partita',this.value)"></td>
+      <td class="col-giocata">
+        <select class="editable" onchange="updateScommessa(${s.id},'giocata',this.value)">
+          <option value="Over 1.5" ${s.giocata==='Over 1.5'?'selected':''}>Over 1.5</option>
+          <option value="Under 1.5" ${s.giocata==='Under 1.5'?'selected':''}>Under 1.5</option>
+          <option value="Over 2.5" ${s.giocata==='Over 2.5'?'selected':''}>Over 2.5</option>
+          <option value="Under 2.5" ${s.giocata==='Under 2.5'?'selected':''}>Under 2.5</option>
+          <option value="BTTS" ${s.giocata==='BTTS'?'selected':''}>BTTS</option>
+          <option value="No BTTS" ${s.giocata==='No BTTS'?'selected':''}>No BTTS</option>
+          <option value="1X2 - 1" ${s.giocata==='1X2 - 1'?'selected':''}>1X2 - 1</option>
+          <option value="1X2 - X" ${s.giocata==='1X2 - X'?'selected':''}>1X2 - X</option>
+          <option value="1X2 - 2" ${s.giocata==='1X2 - 2'?'selected':''}>1X2 - 2</option>
+        </select>
+      </td>
+      <td class="col-quota"><input class="editable" type="number" step="0.01" value="${s.quota}" onchange="updateScommessa(${s.id},'quota',parseFloat(this.value))"></td>
+      <td class="col-importo"><input class="editable" type="number" step="0.01" value="${s.importo}" onchange="updateScommessa(${s.id},'importo',parseFloat(this.value))"></td>
+      <td class="col-importo col-risultato ${risultatoClass}"><input class="editable ${risultatoClass}" type="number" step="0.01" value="${s.risultato.toFixed(2)}" onchange="updateScommessa(${s.id},'risultato',parseFloat(this.value))" placeholder="0.00"></td>
+      <td class="col-giocata">
+        <select class="editable" onchange="updateScommessa(${s.id},'status',this.value)">
+          <option value="In corso" ${s.status==='In corso'?'selected':''}>In corso</option>
+          <option value="Vinta" ${s.status==='Vinta'?'selected':''}>Vinta</option>
+          <option value="Persa" ${s.status==='Persa'?'selected':''}>Persa</option>
+        </select>
+      </td>
+      <td class="col-azioni">
+        <button class="btn-delete" onclick="deleteScommessa(${s.id})">×</button>
+      </td>
+    </tr>`;
+  });
+  
+  tbody.innerHTML = rows;
+}
+
+async function updateScommessa(id, field, value) {
+  const index = scommesse.findIndex(s => s.id == id);
+  if(index !== -1) {
+    scommesse[index][field] = value;
+    scommesse[index].timestamp = new Date(); // Update timestamp
+    await saveScommessa(scommesse[index]);
+    renderScommesse();
+    updateBilancio();
+    
+    if(field === 'status') {
+      if(value === 'Vinta') showToast('Status aggiornato: Vinta!');
+      else if(value === 'Persa') showToast('Status aggiornato: Persa');
+    } else if(field === 'risultato') {
+      const risultato = parseFloat(value) || 0;
+      if(risultato > 0) showToast('Risultato positivo inserito!');
+      else if(risultato < 0) showToast('Risultato negativo inserito');
+    }
+  }
+}
+
+async function deleteScommessa(id) {
+  if(confirm('Sei sicuro di voler eliminare questa scommessa?')) {
+    scommesse = scommesse.filter(s => s.id != id);
+    localStorage.setItem('betscore_scommesse', JSON.stringify(scommesse));
+    
+    try {
+      if(db && isOnline) {
+        await db.collection('scommesse').doc(id.toString()).delete();
+        console.log('Deleted from Firebase:', id);
+      }
+    } catch (error) {
+      console.log('Firebase delete failed:', error);
+    }
+    
+    renderScommesse();
+    updateBilancio();
+    showToast('Scommessa eliminata!');
+  }
+}
+
+async function clearAllScommesse() {
+  if(confirm('Sei sicuro di voler eliminare TUTTE le scommesse? Questa azione non può essere annullata.')) {
+    try {
+      if(db && isOnline) {
+        updateSyncStatus('syncing');
+        const batch = db.batch();
+        const snapshot = await db.collection('scommesse').get();
+        snapshot.docs.forEach(doc => {
+          batch.delete(doc.ref);
+        });
+        await batch.commit();
+        updateSyncStatus('online');
+        showToast('Tutti i dati eliminati da Firebase!');
+      }
+    } catch (error) {
+      console.log('Firebase clear failed:', error);
+    }
+    
+    scommesse = [];
+    localStorage.setItem('betscore_scommesse', JSON.stringify(scommesse));
+    renderScommesse();
+    updateBilancio();
+    showToast('Tutte le scommesse eliminate!');
+  }
+}
+
+function updateBilancio() {
+  const filteredScommesse = filterScommesseByPeriod();
+  
+  const totInvestito = filteredScommesse.reduce((sum, s) => sum + (s.importo || 0), 0);
+  const totVinto = filteredScommesse.reduce((sum, s) => sum + Math.max(0, s.risultato), 0);
+  const profitLoss = filteredScommesse.reduce((sum, s) => sum + (s.risultato || 0), 0);
+  const roi = totInvestito > 0 ? (profitLoss / totInvestito * 100) : 0;
+  
+  document.getElementById('totInvestito').innerText = totInvestito.toFixed(2) + ' €';
+  document.getElementById('totVinto').innerText = totVinto.toFixed(2) + ' €';
+  document.getElementById('profitLoss').innerText = profitLoss.toFixed(2) + ' €';
+  document.getElementById('roi').innerText = roi.toFixed(1) + ' %';
+  
+  document.getElementById('profitLoss').className = 'value ' + (profitLoss >= 0 ? 'positive' : 'negative');
+  document.getElementById('roi').className = 'value ' + (roi >= 0 ? 'positive' : 'negative');
+  
+  updateBankrollStats();
+}
+
+function filterScommesseByPeriod() {
+  const periodo = document.getElementById('periodoFilter').value;
+  const now = new Date();
+  
+  return scommesse.filter(s => {
+    const sData = new Date(s.data);
+    
+    switch(periodo) {
+      case 'week':
+        const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+        return sData >= weekAgo;
+      case 'month':
+        return sData.getMonth() === now.getMonth() && sData.getFullYear() === now.getFullYear();
+      case '3months':
+        const threeMonthsAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
+        return sData >= threeMonthsAgo;
+      case 'year':
+        return sData.getFullYear() === now.getFullYear();
+      default:
+        return true;
+    }
+  });
+}
+
+function filterScommesse() {
+  renderScommesse();
+  updateBilancio();
+}
+
+function exportScommesse() {
+  const filteredScommesse = filterScommesseByPeriod();
+  
+  if(filteredScommesse.length === 0) {
+    showToast('Nessuna scommessa da esportare', true);
+    return;
+  }
+  
+  // Chiedi formato di export
+  const formato = confirm('Scegli formato:\nOK = PDF\nAnnulla = CSV');
+  
+  if(formato) {
+    // Export PDF
+    exportScommessePDF(filteredScommesse);
+  } else {
+    // Export CSV
+    exportScommesseCSV(filteredScommesse);
+  }
+}
+
+function exportScommesseCSV(scommesseData) {
+  let csv = 'Data,Ora,Partita,Giocata,Quota,Importo,Risultato,Status\n';
+  
+  scommesseData.forEach(s => {
+    csv += `${s.data},${s.ora},"${s.partita}",${s.giocata},${s.quota},${s.importo},${s.risultato},${s.status}\n`;
+  });
+  
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `betscore_scommesse_${new Date().toISOString().split('T')[0]}.csv`;
+  a.click();
+  window.URL.revokeObjectURL(url);
+  
+  showToast('Export CSV completato!');
+}
+
+function exportScommessePDF(scommesseData) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  
+  // Titolo
+  doc.setFontSize(16);
+  doc.text('BetScore - Report Scommesse', 20, 20);
+  
+  // Data export
+  doc.setFontSize(10);
+  doc.text(`Export del: ${new Date().toLocaleDateString('it-IT')}`, 20, 30);
+  
+  // Calcola statistiche
+  const totInvestito = scommesseData.reduce((sum, s) => sum + (s.importo || 0), 0);
+  const profitLoss = scommesseData.reduce((sum, s) => sum + (s.risultato || 0), 0);
+  const roi = totInvestito > 0 ? (profitLoss / totInvestito * 100) : 0;
+  
+  // Statistiche
+  doc.text(`Totale Investito: €${totInvestito.toFixed(2)}`, 20, 40);
+  doc.text(`Profit/Loss: €${profitLoss.toFixed(2)}`, 20, 50);
+  doc.text(`ROI: ${roi.toFixed(1)}%`, 20, 60);
+  
+  // Tabella
+  let y = 80;
+  doc.setFontSize(8);
+  
+  // Headers
+  doc.text('Data', 20, y);
+  doc.text('Partita', 40, y);
+  doc.text('Giocata', 90, y);
+  doc.text('Quota', 120, y);
+  doc.text('Importo', 140, y);
+  doc.text('Risultato', 160, y);
+  doc.text('Status', 180, y);
+  
+  y += 10;
+  
+  // Dati
+  scommesseData.forEach(s => {
+    if(y > 270) { // Nuova pagina se necessario
+      doc.addPage();
+      y = 20;
+    }
+    
+    doc.text(s.data || '', 20, y);
+    doc.text((s.partita || '').substring(0, 20), 40, y);
+    doc.text(s.giocata || '', 90, y);
+    doc.text(String(s.quota), 120, y);
+    doc.text(`€${s.importo}`, 140, y);
+    doc.text(`€${s.risultato.toFixed(2)}`, 160, y);
+    doc.text(s.status || '', 180, y);
+    
+    y += 8;
+  });
+  
+  doc.save(`betscore_scommesse_${new Date().toISOString().split('T')[0]}.pdf`);
+  showToast('Export PDF completato!');
+}
+
+async function testFirebase() {
+  try {
+    if(!db) {
+      showToast('Firebase non configurato!', true);
+      return;
+    }
+    
+    updateSyncStatus('syncing');
+    
+    const testData = {
+      id: Date.now(),
+      data: new Date().toISOString().split('T')[0],
+      ora: new Date().toTimeString().split(' ')[0].substring(0,5),
+      partita: 'Test - Firebase',
+      giocata: 'Over 2.5',
+      quota: 2.15,
+      importo: 10,
+      risultato: 0,
+      status: 'Test',
+      timestamp: new Date()
+    };
+    
+    await db.collection('scommesse').doc(testData.id.toString()).set(testData);
+    isOnline = true;
+    updateSyncStatus('online');
+    showToast('Test Firebase riuscito! Connessione attiva.');
+    
+    setTimeout(async () => {
+      try {
+        await db.collection('scommesse').doc(testData.id.toString()).delete();
+        showToast('Dato di test eliminato automaticamente.');
+      } catch (e) {
+        console.log('Test cleanup failed');
+      }
+    }, 3000);
+    
+  } catch (error) {
+    isOnline = false;
+    updateSyncStatus('offline');
+    showToast('Errore Firebase: connessione non disponibile', true);
+    console.error('Firebase test failed:', error);
+  }
+}
+
+// TRADE STRATEGY FUNCTIONS - NOW WITH FIREBASE SYNC
+async function loadTradeStrategy() {
+  try {
+    if(db && isOnline) {
+      updateSyncStatus('syncing');
+      const snapshot = await db.collection('tradeStrategy').orderBy('timestamp', 'desc').get();
+      tradeStrategy = [];
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        data.id = doc.id;
+        // Convert Firestore timestamp to JavaScript Date if needed
+        if(data.timestamp && data.timestamp.toDate) {
+          data.timestamp = data.timestamp.toDate();
+        }
+        tradeStrategy.push(data);
+      });
+      
+      // Update localStorage with Firebase data
+      localStorage.setItem('betscore_trades', JSON.stringify(tradeStrategy));
+      updateSyncStatus('online');
+      console.log(`Loaded ${tradeStrategy.length} trade strategies from Firebase`);
+      return;
+    }
+  } catch (error) {
+    console.log('Error loading trade strategies from Firebase:', error);
+    updateSyncStatus('offline');
+  }
+  
+  // Fallback to localStorage
+  const saved = localStorage.getItem('betscore_trades');
+  if(saved) {
+    tradeStrategy = JSON.parse(saved);
+    console.log(`Loaded ${tradeStrategy.length} trade strategies from localStorage`);
+  }
+}
+
+async function saveTradeStrategy(trade) {
+  // Always save to localStorage first
+  localStorage.setItem('betscore_trades', JSON.stringify(tradeStrategy));
+  
+  // Try to save to Firebase
+  try {
+    if(db && isOnline) {
+      updateSyncStatus('syncing');
+      await db.collection('tradeStrategy').doc(trade.id.toString()).set({
+        ...trade,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      updateSyncStatus('online');
+      console.log('Saved trade strategy to Firebase:', trade.id);
+    }
+  } catch (error) {
+    console.log('Firebase trade strategy save failed:', error);
+    updateSyncStatus('offline');
+  }
+}
+
+async function syncTradeStrategy() {
+  if(!db) {
+    showToast('Firebase non configurato!', true);
+    return;
+  }
+  
+  try {
+    updateSyncStatus('syncing');
+    showToast('Sincronizzazione strategie in corso...');
+    
+    // Load from Firebase
+    await loadTradeStrategy();
+    
+    // Re-render 
+    renderTradeStrategyTable();
+    updateBankrollStats();
+    
+    showToast('Strategie sincronizzate!');
+  } catch (error) {
+    showToast('Errore sincronizzazione strategie!', true);
+    updateSyncStatus('offline');
+  }
+}
+
+// BANKROLL FUNCTIONS
+function updateBankrollConfig(bankroll, riskPercent) {
+  BANKROLL_TOTAL = bankroll;
+  MAX_RISK_PERCENT = riskPercent;
+  
+  localStorage.setItem('bankrollConfig', JSON.stringify({ bankroll: BANKROLL_TOTAL, maxRisk: MAX_RISK_PERCENT }));
+}
+
+function updateBankrollStats(initialLoad = false) {
+  if(!initialLoad && document.getElementById('bankrollTotale')) {
+    const newBankroll = parseFloat(document.getElementById('bankrollTotale').value) || 0;
+    const newRiskPercent = parseFloat(document.getElementById('maxRiskPercent').value) || 0;
+    updateBankrollConfig(newBankroll, newRiskPercent);
+  }
+  
+  const maxStake = BANKROLL_TOTAL * (MAX_RISK_PERCENT / 100);
+  
+  const exposedRisk = scommesse
+    .filter(s => s.status === 'In corso')
+    .reduce((sum, s) => sum + (s.importo || 0), 0);
+
+  const totalRiskPercent = (exposedRisk / BANKROLL_TOTAL) * 100;
+
+  if(document.getElementById('bankrollTotale')) {
+    document.getElementById('bankrollTotale').value = BANKROLL_TOTAL.toFixed(2);
+    document.getElementById('maxRiskPercent').value = MAX_RISK_PERCENT.toFixed(1);
+    document.getElementById('maxStakeAmount').innerText = maxStake.toFixed(2) + ' €';
+    document.getElementById('totalExposedRisk').innerText = exposedRisk.toFixed(2) + ' €';
+    document.getElementById('totalRiskPercent').innerText = totalRiskPercent.toFixed(1) + ' %';
+    
+    if (totalRiskPercent > 10 && BANKROLL_TOTAL > 0) {
+      document.getElementById('riskWarning').style.display = 'block';
+      document.getElementById('totalRiskPercent').classList.add('risk-high');
+    } else {
+      document.getElementById('riskWarning').style.display = 'none';
+      document.getElementById('totalRiskPercent').classList.remove('risk-high');
+    }
+  }
+
+  if(document.getElementById('tradeMaxStake')) {
+      document.getElementById('tradeMaxStake').innerText = maxStake.toFixed(2) + ' €';
+      
+      const totalTradeRisk = tradeStrategy
+          .filter(t => t.status === 'In Strategia')
+          .reduce((sum, t) => sum + (t.entryStake || 0), 0);
+      
+      document.getElementById('tradeTotalRisk').innerText = totalTradeRisk.toFixed(2) + ' €';
+      document.getElementById('entryStakeRisk').innerText = (BANKROLL_TOTAL * (MAX_RISK_PERCENT / 100)).toFixed(2) + ' €';
+  }
+}
+
+// TRADING FUNCTIONS
+function populateTradeMatchSelect() {
+    const select = document.getElementById('tradeMatchSelect');
+    select.innerHTML = '<option value="">-- Seleziona Partita --</option>';
+
+    const allMatches = [...data, ...advData.map(row => ({
+        match: row[0],
+        date: row[1],
+        time: row[2],
+        quote: parseFloat(row[5]) || 0
+    }))];
+    
+    const uniqueMatches = {};
+    allMatches.forEach(m => {
+        if (m.match) {
+            uniqueMatches[m.match] = m;
+        }
+    });
+
+    Object.values(uniqueMatches).forEach(m => {
+        const option = document.createElement('option');
+        option.value = JSON.stringify(m);
+        option.innerText = `${m.date} - ${m.match} (Q: ${m.quote})`;
+        select.appendChild(option);
+    });
+}
+
+function loadMatchOdds(matchDataJson) {
+    if (!matchDataJson) {
+        document.getElementById('entryOdds').value = '';
+        document.getElementById('entryStake').value = '';
+        return;
+    }
+    
+    const matchData = JSON.parse(matchDataJson);
+    const entryOddsInput = document.getElementById('entryOdds');
+    const entryStakeInput = document.getElementById('entryStake');
+    
+    if (matchData.quote && matchData.quote > 0) {
+        entryOddsInput.value = matchData.quote.toFixed(2);
+        
+        const maxStakeAmount = BANKROLL_TOTAL * (MAX_RISK_PERCENT / 100);
+        entryStakeInput.value = maxStakeAmount.toFixed(2);
+        entryStakeInput.classList.add('risk-low'); 
+    } else {
+        entryOddsInput.value = '';
+        entryStakeInput.value = '10.00';
+        entryStakeInput.classList.remove('risk-low');
+    }
+    
+    calculateTrade();
+}
+
+function calculateTrade() {
+    const entryOdds = parseFloat(document.getElementById('entryOdds').value) || 0;
+    const entryStake = parseFloat(document.getElementById('entryStake').value) || 0;
+    const exitOdds = parseFloat(document.getElementById('exitOdds').value) || 0;
+    const stopLossOdds = parseFloat(document.getElementById('stopLossOdds').value) || 0;
+    const maxStakeAmount = BANKROLL_TOTAL * (MAX_RISK_PERCENT / 100);
+
+    let neededLayStake = 0;
+    let assuredProfit = 0;
+    let maxLossStopLoss = 0;
+    let profitLossText = '0.00 €';
+    let layStakeText = '0.00 €';
+
+    const entryStakeInput = document.getElementById('entryStake');
+    entryStakeInput.classList.remove('risk-low', 'risk-medium', 'risk-high', 'risk-exceeded');
+    if (entryStake > maxStakeAmount) {
+        entryStakeInput.classList.add('risk-exceeded');
+    } else if (entryStake >= maxStakeAmount * 0.8 && maxStakeAmount > 0) {
+        entryStakeInput.classList.add('risk-high');
+    } else if (entryStake >= maxStakeAmount * 0.5 && maxStakeAmount > 0) {
+        entryStakeInput.classList.add('risk-medium');
+    } else if (entryStake > 0) {
+        entryStakeInput.classList.add('risk-low');
+    }
+
+    if (entryOdds > 1 && entryStake > 0 && exitOdds > 1) {
+        neededLayStake = (entryStake * entryOdds) / exitOdds;
+        assuredProfit = (entryStake * (entryOdds - exitOdds)) / exitOdds;
+
+        if (assuredProfit < 0) {
+            neededLayStake = 'N/D';
+            assuredProfit = 0;
+            showToast('La quota di uscita è peggiore di quella di ingresso per un Green Up.', true);
+        } else {
+            layStakeText = neededLayStake.toFixed(2) + ' €';
+            profitLossText = assuredProfit.toFixed(2) + ' €';
+        }
+
+    } else {
+        layStakeText = '0.00 €';
+        profitLossText = '0.00 €';
+    }
+    
+    if (entryOdds > 1 && entryStake > 0 && stopLossOdds > entryOdds) {
+        const layStakeStopLoss = (entryStake * entryOdds) / stopLossOdds;
+        maxLossStopLoss = (entryStake - layStakeStopLoss).toFixed(2);
+    } else {
+        maxLossStopLoss = '0.00';
+    }
+
+    document.getElementById('neededLayStake').innerText = layStakeText;
+    document.getElementById('assuredProfit').innerText = profitLossText;
+    document.getElementById('maxLossAmount').innerText = (parseFloat(maxLossStopLoss) * -1).toFixed(2) + ' €';
+}
+
+async function addTradeToStrategy() {
+    const select = document.getElementById('tradeMatchSelect');
+    const matchDataJson = select.value;
+    
+    if (!matchDataJson) {
+        showToast('Seleziona una partita prima di aggiungere la strategia.', true);
+        return;
+    }
+
+    const matchData = JSON.parse(matchDataJson);
+    const entryOdds = parseFloat(document.getElementById('entryOdds').value) || 0;
+    const entryStake = parseFloat(document.getElementById('entryStake').value) || 0;
+    const exitOdds = parseFloat(document.getElementById('exitOdds').value) || 0;
+    const neededLayStake = parseFloat(document.getElementById('neededLayStake').innerText.replace(' €', '')) || 0;
+    const assuredProfit = parseFloat(document.getElementById('assuredProfit').innerText.replace(' €', '')) || 0;
+    const stopLossOdds = parseFloat(document.getElementById('stopLossOdds').value) || 0;
+
+    if (entryStake === 0 || entryOdds === 0 || exitOdds === 0 || neededLayStake === 0) {
+         showToast('Inserisci tutti i valori validi per Ingresso e Uscita.', true);
+         return;
+    }
+
+    const trade = {
+        id: Date.now(),
+        match: matchData.match,
+        data: matchData.date,
+        ora: matchData.time,
+        entryOdds: entryOdds,
+        entryStake: entryStake,
+        exitOdds: exitOdds,
+        layStake: neededLayStake,
+        assuredProfit: assuredProfit,
+        stopLossOdds: stopLossOdds,
+        status: 'In Strategia',
+        timestamp: new Date()
+    };
+
+    tradeStrategy.push(trade);
+    await saveTradeStrategy(trade);
+    renderTradeStrategyTable();
+    updateBankrollStats();
+    showToast('Strategia aggiunta alla tabella!');
+}
+
+async function deleteTradeStrategy(id) {
+    if(confirm('Sei sicuro di voler eliminare questa strategia di trading?')) {
+        tradeStrategy = tradeStrategy.filter(t => t.id != id);
+        localStorage.setItem('betscore_trades', JSON.stringify(tradeStrategy));
+        
+        try {
+          if(db && isOnline) {
+            await db.collection('tradeStrategy').doc(id.toString()).delete();
+            console.log('Deleted trade strategy from Firebase:', id);
+          }
+        } catch (error) {
+          console.log('Firebase trade strategy delete failed:', error);
+        }
+        
+        renderTradeStrategyTable();
+        updateBankrollStats();
+        showToast('Strategia eliminata!');
+    }
+}
+
+async function clearAllTradeStrategy() {
+    if(confirm('Sei sicuro di voler eliminare TUTTE le strategie di trading? Questa azione non può essere annullata.')) {
+        try {
+          if(db && isOnline) {
+            updateSyncStatus('syncing');
+            const batch = db.batch();
+            const snapshot = await db.collection('tradeStrategy').get();
+            snapshot.docs.forEach(doc => {
+              batch.delete(doc.ref);
+            });
+            await batch.commit();
+            updateSyncStatus('online');
+            showToast('Tutte le strategie eliminate da Firebase!');
+          }
+        } catch (error) {
+          console.log('Firebase trade strategy clear failed:', error);
+        }
+        
+        tradeStrategy = [];
+        localStorage.setItem('betscore_trades', JSON.stringify(tradeStrategy));
+        renderTradeStrategyTable();
+        updateBankrollStats();
+        showToast('Tutte le strategie eliminate!');
+    }
+}
+
+function exportTradeStrategy() {
+    if(tradeStrategy.length === 0) {
+        showToast('Nessuna strategia da esportare', true);
+        return;
+    }
+    
+    // Chiedi formato di export
+    const formato = confirm('Scegli formato:\nOK = PDF\nAnnulla = CSV');
+    
+    if(formato) {
+        // Export PDF
+        exportTradeStrategyPDF();
+    } else {
+        // Export CSV
+        exportTradeStrategyCSV();
+    }
+}
+
+function exportTradeStrategyCSV() {
+    let csv = 'Data,Ora,Partita,Ingresso (Back),Stake (€),Uscita (Lay),Contropuntata (€),Profitto Assicurato (€),Stop-Loss (Quota)\n';
+    
+    tradeStrategy.forEach(t => {
+        csv += `${t.data},${t.ora},"${t.match}",${t.entryOdds},${t.entryStake},${t.exitOdds},${t.layStake},${t.assuredProfit},${t.stopLossOdds}\n`;
+    });
+    
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `betscore_trading_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    window.URL.revokeObjectURL(url);
+    
+    showToast('Export CSV Strategie completato!');
+}
+
+function exportTradeStrategyPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    
+    // Titolo
+    doc.setFontSize(16);
+    doc.text('BetScore - Report Strategie Exchange Trading', 20, 20);
+    
+    // Data export
+    doc.setFontSize(10);
+    doc.text(`Export del: ${new Date().toLocaleDateString('it-IT')}`, 20, 30);
+    
+    // Calcola statistiche
+    const totStakeTrading = tradeStrategy.reduce((sum, t) => sum + (t.entryStake || 0), 0);
+    const totProfitAssicurato = tradeStrategy.reduce((sum, t) => sum + (t.assuredProfit || 0), 0);
+    const numStrategie = tradeStrategy.length;
+    
+    // Statistiche
+    doc.text(`Numero Strategie: ${numStrategie}`, 20, 40);
+    doc.text(`Totale Stake Trading: €${totStakeTrading.toFixed(2)}`, 20, 50);
+    doc.text(`Profitto Totale Assicurato: €${totProfitAssicurato.toFixed(2)}`, 20, 60);
+    
+    // Tabella
+    let y = 80;
+    doc.setFontSize(8);
+    
+    // Headers
+    doc.text('Data/Ora', 20, y);
+    doc.text('Partita', 50, y);
+    doc.text('Back', 90, y);
+    doc.text('Stake', 110, y);
+    doc.text('Lay', 130, y);
+    doc.text('Contro', 150, y);
+    doc.text('Profit', 170, y);
+    doc.text('Stop', 190, y);
+    
+    y += 10;
+    
+    // Dati
+    tradeStrategy.forEach(t => {
+        if(y > 270) { // Nuova pagina se necessario
+            doc.addPage();
+            y = 20;
+        }
+        
+        doc.text(`${t.data} ${t.ora}`, 20, y);
+        doc.text((t.match || '').substring(0, 15), 50, y);
+        doc.text(String(t.entryOdds.toFixed(2)), 90, y);
+        doc.text(`€${t.entryStake.toFixed(0)}`, 110, y);
+        doc.text(String(t.exitOdds.toFixed(2)), 130, y);
+        doc.text(`€${t.layStake.toFixed(0)}`, 150, y);
+        doc.text(`€${t.assuredProfit.toFixed(2)}`, 170, y);
+        doc.text(String(t.stopLossOdds.toFixed(2)), 190, y);
+        
+        y += 8;
+    });
+    
+    doc.save(`betscore_trading_${new Date().toISOString().split('T')[0]}.pdf`);
+    showToast('Export PDF Strategie completato!');
+}
+
+function renderTradeStrategyTable() {
+    const tbody = document.getElementById('tradeStrategyBody');
+    let rows = '';
+
+    tradeStrategy.forEach(t => {
+        const profitClass = t.assuredProfit > 0 ? 'risk-low' : '';
+        rows += `<tr>
+            <td class="col-data">${t.data} ${t.ora}</td>
+            <td class="col-partita">${t.match}</td>
+            <td class="col-quota">${t.entryOdds.toFixed(2)}</td>
+            <td class="col-importo">${t.entryStake.toFixed(2)}</td>
+            <td class="col-quota">${t.exitOdds.toFixed(2)}</td>
+            <td class="col-importo">${t.layStake.toFixed(2)}</td>
+            <td class="col-risultato ${profitClass}">${t.assuredProfit.toFixed(2)}</td>
+            <td class="col-quota">${t.stopLossOdds.toFixed(2)}</td>
+            <td class="col-azioni">
+                <button class="btn-delete" onclick="deleteTradeStrategy(${t.id})">×</button>
+            </td>
+        </tr>`;
+    });
+
+    tbody.innerHTML = rows;
+}
+
+// AUTO-SYNC FUNCTION
+async function autoSync() {
+  if(db && isOnline) {
+    try {
+      await loadScommesse();
+      await loadTradeStrategy();
+      if(actTab === 3) {
+        renderScommesse();
+        updateBilancio();
+      }
+      if(actTab === 5) {
+        renderTradeStrategyTable();
+      }
+    } catch (error) {
+      console.log('Auto-sync failed:', error);
+      isOnline = false;
+      updateSyncStatus('offline');
+    }
+  }
+}
+
+// INITIALIZE - iOS Compatible
+window.addEventListener('DOMContentLoaded', async function() {
+  // Initialize event listeners first
+  initializeEventListeners();
+  
+  // Set initial tab
+  switchTab(1);
+  
+  // Load data with sync priority
+  await loadScommesse();
+  await loadTradeStrategy();
+  
+  // Update stats
+  updateBankrollStats(true); 
+  
+  // Render tables
+  render();
+  renderTradeStrategyTable();
+
+  // Add sample data if none exists
+  if(scommesse.length === 0) {
+    const sampleScommesse = [
+      {
+        id: Date.now() - 1000,
+        data: '2025-09-25',
+        ora: '20:45',
+        partita: 'Milan vs Inter',
+        giocata: 'Over 1.5',
+        quota: 1.75,
+        importo: 20,
+        risultato: 15,
+        status: 'Vinta',
+        timestamp: new Date(Date.now() - 1000)
+      },
+      {
+        id: Date.now(),
+        data: '2025-09-25',
+        ora: '18:30',
+        partita: 'Juventus vs Napoli',
+        giocata: 'BTTS',
+        quota: 1.85,
+        importo: 15,
+        risultato: -15,
+        status: 'Persa',
+        timestamp: new Date()
+      }
+    ];
+    
+    scommesse = sampleScommesse;
+    localStorage.setItem('betscore_scommesse', JSON.stringify(scommesse));
+    
+    try {
+      if(db && isOnline) {
+        for(let s of sampleScommesse) {
+          await saveScommessa(s);
+        }
+        console.log('Sample data added to Firebase');
+      }
+    } catch (error) {
+      console.log('Could not add sample data to Firebase');
+    }
+  }
+  
+  // Setup auto-sync every 30 seconds
+  setInterval(autoSync, 30000);
+  
+  showToast('BetScore caricato correttamente!');
+});
+
+// iOS Touch Support Enhancement
+document.addEventListener('touchstart', function() {}, {passive: true});
+document.addEventListener('touchend', function() {}, {passive: true});
+
+// Network status monitoring
+window.addEventListener('online', function() {
+  isOnline = true;
+  updateSyncStatus('online');
+  autoSync();
+});
+
+window.addEventListener('offline', function() {
+  isOnline = false;
+  updateSyncStatus('offline');
+});
+</script>
+</body>
+</html>
+        
